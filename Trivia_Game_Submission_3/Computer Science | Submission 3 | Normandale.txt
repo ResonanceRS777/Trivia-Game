@@ -1,0 +1,32 @@
+Trivia Game – Project Report
+Roland, Gabby, and Abir
+Project Changes
+Compared with Submission 2, the original single-file program was reorganized into four files.
+main.py: Manages the game loop, category and difficulty selection, question filtering, random question selection, scoring, streak bonuses, timing, and replay logic. The program runs through main() using a main guard.
+questions.py: Stores the 27 trivia questions and defines a Question class. The game creates and uses Question objects instead of working directly with question dictionaries.
+menus.py: Contains reusable functions for category, difficulty, and replay menus, including input validation.
+storage.py: Handles loading, saving, displaying, and deleting high-score records.
+Streak bonuses were added to reward back-to-back correct answers. Players can also select all categories or all difficulty levels.
+
+
+
+Improvements
+Several parts of the original game logic were corrected and improved:
+Correct answers are counted separately from points, allowing accuracy to be calculated correctly even when streak bonuses are earned.
+The perfect-score check uses the number of correct answers rather than the point total.
+Round statistics, including the question number, score, and streak, reset when a new round begins.
+Questions are filtered before the round begins and selected randomly without repeats.
+High scores are saved with their category, difficulty, and timestamp. The highest accuracy for each category and difficulty is retrieved when comparing new records.
+Saved high scores are displayed after each round, and replay and deletion choices are validated.
+The original categories, difficulty levels, 27 questions, random question selection, and persistent high-score records remain.
+
+
+
+
+
+
+Documentation and Collaboration
+The four modules were integrated into one program, separating the game logic, question database, menus, and file storage.
+Function and class docstrings were added to explain their purposes, parameters, return values, and exceptions where applicable. Type annotations, TypedDict, and pathlib.Path were also used to improve code clarity, data structure definitions, and file handling.
+Final Verification
+The program was tested for question filtering, random selection, answer validation, scoring, streak bonuses, time-limit behavior, high-score storage, deletion, and replay.
